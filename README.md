@@ -2,7 +2,7 @@
 
 This project builds a C++ research pipeline for adaptive pairs and small-basket statistical arbitrage.
 
-The first slice is intentionally conservative: it implements a static pair-trading baseline with clean interfaces for market data, hedge-ratio estimation, signal generation, and transaction-cost-aware backtesting. Regime detection and adaptive basket construction will plug into this spine next.
+The first slices are intentionally conservative: they implement a static pair-trading baseline, residual diagnostics, hedge-ratio stability checks, a rule-based residual regime classifier, and transaction-cost-aware backtesting. HMMs, change-point detection, and adaptive basket construction can now plug into this spine.
 
 ## Build
 
@@ -29,12 +29,21 @@ date,symbol,close
 ## Roadmap
 
 1. Foundation: data ingestion, aligned price matrix, OLS hedge ratio, rolling spread z-score, pair backtest.
-2. Residual diagnostics: ADF-style stationarity checks, half-life estimation, hedge-ratio stability tests.
+2. Residual diagnostics: half-life estimation, hedge-ratio stability tests, residual volatility, lag-1 autocorrelation, zero-crossing rate.
 3. Adaptive universe selection: within-sector pair and basket candidate generation.
 4. Basket construction: PCA and sparse regression synthetic pairs.
 5. Regime detection: residual-dynamics clustering, change-point detection, and HMM regimes.
 6. Regime-aware trading: state-specific thresholds, position sizing, stop logic, and cost filters.
 7. Research validation: walk-forward optimization, out-of-sample robustness, and performance attribution by regime.
+
+## Current Regime Baseline
+
+The rule-based residual regime model is deliberately interpretable:
+
+- `MeanReverting`: finite short half-life and enough zero crossings.
+- `Trending`: high lag-1 autocorrelation with few zero crossings.
+- `HighVolatility`: residual volatility materially above its rolling historical baseline.
+- `BrokenRelationship`: non-mean-reverting residual dynamics or failed diagnostics.
 
 ## Current Assumptions
 

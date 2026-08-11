@@ -16,8 +16,10 @@ add_library(
   src/backtest/backtester.cpp
   src/data/csv_reader.cpp
   src/data/price_matrix.cpp
+  src/diagnostics/residual_diagnostics.cpp
   src/math/ols.cpp
   src/math/statistics.cpp
+  src/regime/rule_based_regime_model.cpp
   src/signals/zscore_pair_signal.cpp
 )
 
